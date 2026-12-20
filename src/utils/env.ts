@@ -5,17 +5,18 @@ export const env = createEnv({
   server: {
     PROTECTED_PATHS: z.string().optional().default("/auth/reset-password,/profile"),
     SUPABASE_SERVICE_ROLE_KEY: z.string().optional().default(""),
-    TMDB_ACCESS_TOKEN: z.string().optional().default(process.env.NEXT_PUBLIC_TMDB_ACCESS_TOKEN || ""),
   },
   client: {
     NEXT_PUBLIC_SUPABASE_URL: z.string().optional().default(""),
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().optional().default(""),
-    NEXT_PUBLIC_CAPTCHA_SITE_KEY: z.string().optional().default(""),
+    NEXT_PUBLIC_TMDB_ACCESS_TOKEN: z.string().optional().default(""),
+    NEXT_PUBLIC_CAPTCHA_SITE_KEY: z.string().optional().default("1x00000000000000000000AA"),
     NEXT_PUBLIC_AVATAR_PROVIDER_URL: z.string().optional().default("https://api.dicebear.com/9.x/avataaars/svg"),
   },
   experimental__runtimeEnv: {
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    NEXT_PUBLIC_TMDB_ACCESS_TOKEN: process.env.NEXT_PUBLIC_TMDB_ACCESS_TOKEN,
     NEXT_PUBLIC_CAPTCHA_SITE_KEY: process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY,
     NEXT_PUBLIC_AVATAR_PROVIDER_URL: process.env.NEXT_PUBLIC_AVATAR_PROVIDER_URL,
   },
