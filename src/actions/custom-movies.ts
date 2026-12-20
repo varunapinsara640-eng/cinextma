@@ -33,7 +33,7 @@ function normalizeStreamUrl(rawUrl: string): string {
 }
 
 export async function getCustomMovies(): Promise<CustomMovie[]> {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const { data, error } = await supabase
     .from("custom_movies" as any)
     .select("*")
@@ -47,7 +47,7 @@ export async function getCustomMovies(): Promise<CustomMovie[]> {
 }
 
 export async function getCustomMovieById(id: number): Promise<CustomMovie | null> {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const { data, error } = await supabase
     .from("custom_movies" as any)
     .select("*")
@@ -59,7 +59,7 @@ export async function getCustomMovieById(id: number): Promise<CustomMovie | null
 }
 
 export async function saveCustomMovie(movie: Omit<CustomMovie, "created_at">) {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const normalizedUrl = normalizeStreamUrl(movie.stream_url);
 
   const { error } = await supabase.from("custom_movies" as any).upsert(
@@ -90,7 +90,7 @@ export async function saveCustomMovie(movie: Omit<CustomMovie, "created_at">) {
 }
 
 export async function deleteCustomMovie(id: number) {
-  const supabase = await createClient();
+  const supabase: any = await createClient();
   const { error } = await supabase.from("custom_movies" as any).delete().eq("id", id);
 
   if (error) return { success: false, error: error.message };
